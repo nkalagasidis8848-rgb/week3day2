@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Second Web Page</title>
+    <style>
+        /* Style photo album images */
+        main #album .photo img {
+            width: 400px;
+            margin: 10px;
+            border: 2px solid #ccc;
+        }
+
+        /* Style footer */
+        footer {
+            height: 40px;
+            background-color: rgb(129, 141, 179);
+            text-align: center;
+            padding-top: 20px;
+            color: rgb(211, 218, 240);
+        }
+    </style>
+</head>
+<body>
+<!-- Container to wrap everything -->
+<div id="container">
+
+    <!-- Main Content -->
+    <main>
+        <h1>My Fourth Heading</h1>
+        <p>My Fourth paragraph.</p>
+
+        <!-- Empty album (JS will fill it) -->
+        <ul id="album"></ul>
+    </main> <!-- End Main Content -->
+
+    <!-- Footer Information -->
+    <footer>&copy; Copyright 2020</footer>
+
+</div> <!-- End Container -->
+
+<!-- JavaScript Section -->
+<script>
+    var fileNames = [];   // Store image file names
+    var photos = [];      // Store <img> tags
+    var imageList = [];   // Store full <li><img></li> items
+    var openList = "<li class='photo'>";  // Opening list tag
+    var closeList = "</li>";              // Closing list tag
+
+    // Generate 6 images
+    for (var i = 0; i < 6; i++) {
+        // Build filename (winterland1.jpg, winterland2.jpg, ...)
+        fileNames.push("winterland" + (i + 1) + ".jpg");
+
+        // Create <img> tag using fileNames array
+        photos.push("<img src='" + fileNames[i] + "' alt='Winterland " + (i + 1) + "'>");
+
+        // Wrap <img> in <li> and add to imageList
+        imageList.push(openList + photos[i] + closeList);
+    }
+
+    // Insert all <li> items into <ul id="album">
+    document.getElementById("album").innerHTML = imageList.join("");
+</script>
+
+</body>
+</html>
+<!-- nikos is fun -->
